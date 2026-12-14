@@ -2,6 +2,8 @@
 
 鉄緑会のテキストの表紙デザインを参考に、教科・タイトル・制作元・色を指定してオリジナル教材の表紙を作れる非公式Webアプリです。鉄緑会とは一切関係ありません。
 
+**[無料で表紙を作成する（Webアプリ）](https://soichiro-kimura.github.io/Study-Cover-Generator/)**
+
 個人学習用。学校・塾・出版社の公式教材を装わないでください。
 
 ## 使い方
@@ -35,3 +37,10 @@ Chromium 144のヘッドレス印刷でJIS B5・JIS B4・A4・A5・A3・Letter�
 
 ## 色紙モード廃止（2026-12-14）
 利用者指示でチェック欄、関連CSS・説明文、設定項目、描画・印刷・SVG/TeXの条件分岐を削除。保存済みの文字・色・書き出し寸法は維持し、旧stock項目は無視します。Chromiumヘッドレスで6種類の用紙PDFを生成し、前版の通常モードと全6ページのレンダリング画像が完全一致すること、明暗判定・SVG/TeX書き出し・入力制限・リセット・モバイル幅・JavaScriptエラーなしを確認。旧stock設定の無視はメモリ上のlocalStorage模擬実装で確認（実ブラウザの永続化は未検証）。試験済みHTMLのblob SHA `e2abec640b9c56eb2e5fa2fe0ae3719ca4f20fc2`。公開サイト反映、実印刷、TeX再コンパイル、今回の全ページ個別目視は未確認。教材組版システムのcore/cover.styは変更していません。
+
+## 検索エンジン向け設定（2026-12-15）
+サイトのタイトル・説明文を更新し、正規URL（canonical）、robotsのindex/follow指定、OGP・X向けメタデータ、HTML本文の使い方・FAQを追加しました。アプリ本体のJavaScriptは変更していません。サイトマップは [sitemap.xml](https://soichiro-kimura.github.io/Study-Cover-Generator/sitemap.xml) です。
+
+Google Search Consoleでは、URLプレフィックス `https://soichiro-kimura.github.io/Study-Cover-Generator/` を所有権確認し、サイトマップを送信してURL検査からインデックス登録をリクエストしてください。所有権確認用HTMLタグまたはファイルはSearch Consoleで発行する必要があります。GitHub Pagesのプロジェクト用サブディレクトリにrobots.txtを置いてもホスト全体のrobots.txtとしては機能しないため、今回は追加していません。
+
+検証：登録後にHTML・サイトマップの内容を取得し、正規URLの一致、タイトル・説明、本文の見出し、元のJavaScriptとの一致を静的に確認。公開サイトへのデプロイ反映・ブラウザ表示・Googleのインデックス登録は未確認です。検索順位や掲載は保証されません。
