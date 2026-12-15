@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>鉄緑会テキスト風表紙ジェネレーター｜無料の教材表紙メーカー</title>
-<meta name="description" content="教科・タイトル・制作元・背景色を選んで、鉄緑会風の教材や問題集の表紙を無料作成。登録不要でスマホ・PC対応、PDF・SVG・TeX出力も可能。鉄緑会とは無関係の非公式ツールです。">
+<meta name="description" content="教科・タイトル・制作元・背景色を選んで、鉄緑会風の教材や問題集の表紙を無料作成。登録不要でスマホ・PC対応、PDF・PNG・SVG・TeX出力も可能。鉄緑会とは無関係の非公式ツールです。">
 <meta name="robots" content="index, follow">
 <meta name="google-site-verification" content="1rQF5oDezIZsBAvnFnP8OWA8AJaRa2qdL-GrrBBbYHg" />
 <link rel="canonical" href="https://soichiro-kimura.github.io/Study-Cover-Generator/">
@@ -12,11 +12,11 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="鉄緑会テキスト風表紙ジェネレーター">
 <meta property="og:title" content="鉄緑会テキスト風表紙ジェネレーター｜無料の教材表紙メーカー">
-<meta property="og:description" content="教科・タイトル・制作元・背景色を選んで、鉄緑会風の教材や問題集の表紙を無料作成。登録不要でスマホ・PC対応、PDF・SVG・TeX出力も可能。鉄緑会とは無関係の非公式ツールです。">
+<meta property="og:description" content="教科・タイトル・制作元・背景色を選んで、鉄緑会風の教材や問題集の表紙を無料作成。登録不要でスマホ・PC対応、PDF・PNG・SVG・TeX出力も可能。鉄緑会とは無関係の非公式ツールです。">
 <meta property="og:url" content="https://soichiro-kimura.github.io/Study-Cover-Generator/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="鉄緑会テキスト風表紙ジェネレーター｜無料の教材表紙メーカー">
-<meta name="twitter:description" content="教科・タイトル・制作元・背景色を選んで、鉄緑会風の教材や問題集の表紙を無料作成。登録不要でスマホ・PC対応、PDF・SVG・TeX出力も可能。鉄緑会とは無関係の非公式ツールです。">
+<meta name="twitter:description" content="教科・タイトル・制作元・背景色を選んで、鉄緑会風の教材や問題集の表紙を無料作成。登録不要でスマホ・PC対応、PDF・PNG・SVG・TeX出力も可能。鉄緑会とは無関係の非公式ツールです。">
 <style>
 :root{color-scheme:light;--bg:#f3f5f8;--paper:#fff;--ink:#20242b;--muted:#626b78;--line:#dce1e8;--accent:#28578b;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6}header{max-width:1120px;margin:auto;padding:28px 24px 18px}h1{font-size:23px;letter-spacing:-.03em;margin:0}h2{font-size:15px;margin:0 0 12px}.sub,.hint{font-size:12px;color:var(--muted);margin:4px 0}.workspace{max-width:1120px;margin:auto;padding:0 24px 32px;display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:20px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.fields{display:grid;gap:14px}label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}input,select,button{font:inherit}input[type=text],select{width:100%;padding:9px 11px;border:1px solid #cbd3de;border-radius:8px;background:white;color:var(--ink);font-size:16px}input:focus,select:focus,button:focus-visible{outline:2px solid #377cc1;outline-offset:2px}input[aria-invalid=true]{border-color:#a22}.colorline{display:flex;gap:8px;align-items:center}input[type=color]{width:48px;height:41px;flex:none;border:1px solid #cbd3de;border-radius:8px;background:#fff;padding:3px;cursor:pointer}.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.swatch{width:30px;height:30px;padding:0;border-radius:50%;border:1px solid #999;cursor:pointer}.swatch[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}button{border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:10px;cursor:pointer;font-size:13px;font-weight:600}button:hover{filter:brightness(.96)}button:disabled{opacity:.45;cursor:not-allowed}.primary{grid-column:1/-1;background:var(--accent);color:white;border-color:var(--accent)}.preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}.preview-head h2{margin:0}.state{font-size:12px;color:var(--muted)}.stage{background:#e8edf2;border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;justify-content:center;overflow:hidden}#cover{display:block;width:100%;max-width:490px;height:auto;box-shadow:0 4px 15px #162b4420}#error{color:#a32828;font-size:12px;margin:8px 0 0;min-height:19px}#printPage{display:none}dialog{width:min(400px,calc(100% - 32px));border:1px solid var(--line);border-radius:16px;padding:20px;color:var(--ink);background:var(--paper)}dialog::backdrop{background:#17243680}.dialogActions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.dialogActions button:last-child{background:var(--accent);border-color:var(--accent);color:white}#exportError{font-size:12px;color:#a32828;min-height:19px;margin:8px 0 0}footer{max-width:1120px;margin:auto;padding:0 24px 20px;color:var(--muted);font-size:11px}a{color:var(--accent)}@media(max-width:700px){header{padding:18px 14px 12px}.workspace{grid-template-columns:1fr;padding:0 12px 24px;gap:12px}.panel{padding:15px}.stage{padding:12px}.preview-head{margin-bottom:8px}footer{padding:0 14px 18px}}@media print{html,body{margin:0!important;padding:0!important;background:white!important}body>*:not(#printPage){display:none!important}#printPage{display:block!important;position:absolute;left:0;top:0;width:100vw;height:100vh;line-height:0;overflow:hidden;print-color-adjust:exact;-webkit-print-color-adjust:exact}#printPage>svg{display:block;width:100%;height:100%;max-width:none;box-shadow:none}}
 </style>
@@ -33,16 +33,19 @@
 <div><label for="publisher">出版元・制作元</label><input type="text" id="publisher" maxlength="100"><p class="hint">実在の学校・塾の公式教材を装わないでください。</p></div>
 <div><label for="hex">背景色</label><div class="colorline"><input type="color" id="picker" aria-label="背景色を選択"><input type="text" id="hex" maxlength="7" spellcheck="false" placeholder="#FFFFFF"></div><div class="presets" id="presets" aria-label="色の見本"></div><p class="hint">文字・罫線・影は白黒を自動判定します。</p></div>
 </div>
-<div class="actions"><button id="print" class="primary">印刷 / PDF保存</button><button id="svgExport">SVG保存</button><button id="texExport">TeX保存</button><button id="reset" style="grid-column:1/-1">初期設定に戻す</button></div>
+<div class="actions"><button id="print" class="primary">印刷 / PDF保存</button><button id="otherExport" aria-haspopup="dialog">その他の形式</button><button id="reset">初期設定に戻す</button></div>
 <p id="error" role="alert"></p><p class="hint">用紙サイズはブラウザの印刷画面で選択（倍率100%、余白なし、縦向き、ヘッダー・フッターなし推奨）。表紙は縦横比を保って拡大縮小します。設定は対応ブラウザに自動保存されます。</p>
 </section>
 <section class="panel" aria-label="表紙プレビュー"><div class="preview-head"><h2>プレビュー</h2><span class="state" id="status" aria-live="polite"></span></div><div class="stage"><svg id="cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="表紙のプレビュー"></svg></div><p class="hint">プレビューはB5比率の見本です。印刷サイズは印刷画面で選べます。画面・SVG・印刷の書体は端末依存。正確なTeX組版には既存の組版システムを使用してください。</p></section>
 </main>
 <footer>Cover layout v0.4 · <a href="https://github.com/soichiro-kimura/Educational-Material-Typesetting-System" target="_blank" rel="noopener">教材組版システム</a> · 入力内容を外部へ送信しません。</footer>
 <dialog id="exportDialog" aria-labelledby="exportHeading">
-<h2 id="exportHeading">ファイル保存</h2>
+<h2 id="exportHeading">その他の形式</h2>
+<label for="format">保存形式</label><select id="format"><option value="png">PNG（画像）</option><option value="svg">SVG</option><option value="tex">TeX</option></select>
+<div style="margin-top:12px">
 <label for="size">書き出す用紙サイズ</label><select id="size"><option value="B5">B5（JIS）182 × 257 mm</option><option value="A4">A4　210 × 297 mm</option><option value="A5">A5　148 × 210 mm</option></select>
-<p class="hint">SVG・TeXの寸法を指定します。ブラウザ印刷の用紙サイズには影響しません。</p><p id="exportError" role="alert"></p>
+</div>
+<p id="exportInfo" class="hint"></p><p id="exportError" role="alert"></p>
 <div class="dialogActions"><button id="exportCancel" type="button">キャンセル</button><button id="exportConfirm" type="button">保存</button></div>
 </dialog>
 <div id="printPage" aria-hidden="true"></div>
@@ -77,7 +80,7 @@ function drawCover(svg,s,size){const ok=validColor(s.color),[w,h]=SIZES[size],bg
 function render(){const s=values(),ok=validColor(s.color);
  $('hex').setAttribute('aria-invalid',String(!ok));if(ok)$('picker').value=s.color;
  current=drawCover($('cover'),s,'B5');
- $('error').textContent=current.error;$('print').disabled=!!current.error;for(const id of ['svgExport','texExport'])$(id).disabled=!!current.invalid;
+ $('error').textContent=current.error;$('print').disabled=!!current.error;$('otherExport').disabled=!!current.invalid;
  $('status').textContent='用紙サイズ自動 · '+(current.ink==='#FFFFFF'?'白文字・白枠':'黒文字・黒枠');
  for(const b of $('presets').children)b.setAttribute('aria-pressed',String(b.dataset.color===s.color));
  if(ok){try{localStorage.setItem(STORAGE,JSON.stringify(s))}catch{}}
@@ -92,14 +95,41 @@ for(const c of COLORS){const b=document.createElement('button');b.type='button';
 for(const id of ['course','title','publisher','hex'])$(id).addEventListener('input',render);
 $('picker').addEventListener('input',()=>{$('hex').value=$('picker').value.toUpperCase();render()});
 $('reset').addEventListener('click',()=>{apply(DEFAULT);render()});
-let exportKind='svg';
+let exportBusy=false;
+const PNG_DPI=300;
+function pngPixels(mm){return Math.round(mm*PNG_DPI/25.4)}
 function exportCover(){const svg=node('svg',{xmlns:NS});svg.style.cssText='position:absolute;left:-10000px;top:0;visibility:hidden';document.body.append(svg);
  try{const cover=drawCover(svg,values(),$('size').value);svg.removeAttribute('style');return cover}finally{svg.remove()}}
-function checkExport(){const cover=exportCover();$('exportError').textContent=cover.error;$('exportConfirm').disabled=!!cover.error;return cover}
-function openExport(kind){if(render().invalid)return;exportKind=kind;$('exportHeading').textContent=kind==='svg'?'SVG保存':'TeX保存';$('exportDialog').showModal();checkExport()}
-$('svgExport').addEventListener('click',()=>openExport('svg'));$('texExport').addEventListener('click',()=>openExport('tex'));
+function checkExport(){const cover=exportCover(),kind=$('format').value;
+ $('exportInfo').textContent=kind==='png'?pngPixels(cover.w)+' × '+pngPixels(cover.h)+' px（300 dpi）':'ブラウザ印刷の用紙サイズには影響しません。';
+ $('exportError').textContent=cover.error;$('exportConfirm').disabled=exportBusy||!!cover.error;return cover}
+function openExport(){if(render().invalid)return;$('exportDialog').showModal();checkExport()}
+$('otherExport').addEventListener('click',openExport);
+$('format').addEventListener('change',checkExport);
 $('size').addEventListener('change',()=>{render();checkExport()});$('exportCancel').addEventListener('click',()=>$('exportDialog').close());
-$('exportConfirm').addEventListener('click',()=>{const cover=checkExport();if(cover.error)return;if(exportKind==='svg')download(filename()+'.svg',new XMLSerializer().serializeToString(cloneSVG(cover)),'image/svg+xml;charset=utf-8');else download(filename()+'.tex',tex(cover),'text/plain;charset=utf-8');$('exportDialog').close()});
+$('exportDialog').addEventListener('cancel',event=>{if(exportBusy)event.preventDefault()});
+// Canvas PNGs normally carry 96 dpi. Replace the pHYs chunk with the intended resolution.
+async function pngResolution(blob){const bytes=new Uint8Array(await blob.arrayBuffer()),view=new DataView(bytes.buffer);
+ const chunk=new Uint8Array(21),cv=new DataView(chunk.buffer),ppm=Math.round(PNG_DPI/0.0254);
+ cv.setUint32(0,9);chunk.set([112,72,89,115],4);cv.setUint32(8,ppm);cv.setUint32(12,ppm);chunk[16]=1;
+ let crc=0xffffffff;for(let i=4;i<17;i++){crc^=chunk[i];for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}cv.setUint32(17,(crc^0xffffffff)>>>0);
+ const parts=[bytes.subarray(0,8)];let offset=8,inserted=false;
+ while(offset+12<=bytes.length){const end=offset+12+view.getUint32(offset),type=String.fromCharCode(...bytes.subarray(offset+4,offset+8));if(end>bytes.length)throw Error('Invalid PNG');
+  if(type!=='pHYs')parts.push(bytes.subarray(offset,end));if(type==='IHDR'){parts.push(chunk);inserted=true}offset=end}
+ if(!inserted||offset!==bytes.length)throw Error('Invalid PNG');return new Blob(parts,{type:'image/png'})}
+async function png(cover){const svg=cloneSVG(cover),w=pngPixels(cover.w),h=pngPixels(cover.h);
+ svg.setAttribute('width',w);svg.setAttribute('height',h);svg.setAttribute('preserveAspectRatio','none');
+ const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'}));
+ try{const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('Image load failed'));img.src=url});
+  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw Error('Canvas unavailable');ctx.fillStyle=cover.bg;ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
+  const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('PNG encoding failed')),'image/png'));
+  return await pngResolution(blob);
+ }finally{URL.revokeObjectURL(url)}}
+$('exportConfirm').addEventListener('click',async()=>{if(exportBusy)return;const cover=checkExport();if(cover.error)return;
+ const kind=$('format').value,name=filename();exportBusy=true;for(const id of ['format','size','exportCancel','exportConfirm'])$(id).disabled=true;
+ try{if(kind==='png')download(name+'.png',await png(cover),'image/png');else if(kind==='svg')download(name+'.svg',new XMLSerializer().serializeToString(cloneSVG(cover)),'image/svg+xml;charset=utf-8');else if(kind==='tex')download(name+'.tex',tex(cover),'text/plain;charset=utf-8');else throw Error('Unknown format');$('exportDialog').close()}
+ catch(e){$('exportError').textContent='保存できませんでした。もう一度お試しください。';console.error(e)}
+ finally{exportBusy=false;for(const id of ['format','size','exportCancel','exportConfirm'])$(id).disabled=false}});
 function preparePrint(){if(render().error){$('printPage').replaceChildren();return false}
  // The print viewport is determined by the browser, not the preview or export size.
  // Outer SVG fills the printable area; inner SVG scales uniformly and stays centered.
