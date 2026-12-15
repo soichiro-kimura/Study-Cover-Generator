@@ -10,7 +10,7 @@
 教科・講座情報、教材タイトル、出版元・制作元、背景色を入力すると即時にプレビューが更新されます。プレビューはB5比率の見本です。印刷時の用紙サイズはブラウザ側で選択し、表紙全体を縦横比を保って印刷領域に合わせます。相対輝度に基づき文字・枠・影・横罫線を白または黒に切り替えます。プレビュー・印刷・PDF・PNG・SVG・TeXでは選択した背景色と自動判定した前景色を使用します。色紙専用モードは廃止しました。色付き用紙に黒だけを印刷したい場合は背景色を白にしてください。表紙コードはありません。前回の設定をブラウザの localStorage に保存します（利用可能な場合）。入力を外部に送信する処理や外部ライブラリはありません。
 
 - 印刷 / PDF保存：ブラウザの印刷画面で PDF 保存またはプリンターを選び、用紙サイズ（B4など）、縦向き、倍率100%、余白なし、ヘッダー・フッターなしを確認してください。アプリ内の用紙サイズ指定は不要です。カラー背景は必要に応じて背景グラフィックを有効にしてください。実際の寸法や余白はブラウザ・印刷環境に依存します。
-- その他の形式：PNG・SVG・TeXから形式と用紙サイズ（JIS B5 / A4 / A5）を選んで保存。PNGは300dpi（B5 2150×3035px、A4 2480×3508px、A5 1748×2480px）で出力します。SVGは編集可能で、表示先の端末の書体を使用します。
+- その他の形式：PNG・SVG・TeXから形式と用紙サイズ（JIS B5 / A4 / A5）を選んで保存。PNGは300dpi（B5 2150×3035px、A4 2480×3508px、A5 1748×2480px）で出力します。SVGは編集可能で、書体の表示は開く環境に依存します。表紙のフォント選択規則をSVGにも記録します。
 - TeX：その他の形式から保存した原稿を [教材組版システム](https://github.com/soichiro-kimura/Educational-Material-Typesetting-System) のルートに置き、LuaLaTeXで2回コンパイルしてください。core/material.sty と core/cover.sty が必要です。
 
 ## 公開
@@ -51,3 +51,12 @@ Google Search Consoleでは、URLプレフィックス `https://soichiro-kimura.
 利用者指示によりSVG・TeX保存を「その他の形式」に統合し、PNG保存を追加。既存の用紙サイズ選択とPDF印刷を維持。PNGはSVGからCanvasで描画し、300dpiの画素寸法とpHYs解像度情報を設定。画素丸めによる端の透明部分を修正しました。外部ライブラリ・サーバーは不要です。Google所有権確認タグ、canonical、サイトマップは維持し、既存の説明メタデータにPNGを追加しました。
 
 検証：ChromiumヘッドレスでPNG3サイズの保存、画素寸法、300dpi情報、PNGチャンクのCRC、背景色・白黒自動反転、SVG/TeX保存と特殊文字、入力制限、リセット、デスクトップ・390px幅のダイアログを確認。B5・B4のPDFは同一表示条件で修正前とレンダリング画像が完全一致。試験済みHTMLのblob SHA `4b5efb573c11d9ade9c2137b5b46d73afccf6eb4`。公開サイトへの反映、Safari・iPhone実機、実印刷、TeX再コンパイルは未確認。組版システム本体は変更していません。
+
+## 表紙フォント（2026-12-15）
+表紙のみ、端末で利用可能なヒラギノ角ゴシック W3（教科・制作元）とW5（タイトル）を優先します。W5が利用できない場合はW6等も候補とします。次に端末内の原ノ味ゴシックRegular/Mediumを探し、なければ[原ノ味フォント 20250811](https://github.com/trueroad/HaranoAjiFonts/tree/f0f692c1e39593751a4796082fa5232185d91ecd)の未改変OTFをjsDelivr経由で読み込みます。障害時は公式GitHub rawを第2候補とし、両方失敗した場合は端末標準書体に切り替え、画面に代替表示を出します。初回のWebフォント通信は2書体合計約9MBで、キャッシュの利用はブラウザ依存です。ヒラギノのフォントデータは配信しません。UIのフォントは変更していません。
+
+原ノ味フォントのライセンス：SIL Open Font License 1.1（[LICENSE](https://github.com/trueroad/HaranoAjiFonts/blob/f0f692c1e39593751a4796082fa5232185d91ecd/LICENSE)）。Copyright (C) 2019–2025 Masamichi Hosoda, with Reserved Font Name 'Harano Aji'. Copyright 2014–2025 and 2017–2024 Adobe, with Reserved Font Name 'Source'. Source is a trademark of Adobe in the United States and/or other countries. フォントファイルの再登録・改変はしていません。
+
+印刷・PDFはブラウザに読み込まれたフォントを使用します。PNGでは背景・罫線をSVGから描画し、テキストを同じ読み込み済みフォントでCanvasに描画します。SVGにはフォント指定と読み込み規則を記載しますが、フォントファイルは埋め込まず、外部フォントが許可されないビューアやオフライン時は見た目が異なることがあります。TeX出力と組版システム側は変更していません。
+
+検証：GitHub mainの既存HTMLとローカルの基準SHA一致、JavaScript構文、原ノ味OTF（検証環境にある別バージョンをデータURLで代入した試験）のRegular/Medium読み込み、B5 PNGの寸法2150×3035px・300dpi情報・色・文字描画、B5 PDFの1ページ出力・文字抽出・レンダリング、SVG/TeX書き出し、ローカル書体優先（DejaVu Sansによる代替試験で外部フォント要求なし）、外部通信失敗時の代替表示を確認。PNG/PDFの縮小画像を目視。ChromiumのPDFはType3書体となりフォント名による同一性の確認はできませんでした。公開CDNとGitHub rawの実通信、20250811版の実ブラウザ読込、ヒラギノW3/W5のMac・iPhone実機、Safari、公開サイト反映、実印刷、TeX再コンパイル、全サイズの再試験は未確認です。登録HTMLのblob SHA `203f71acc22a00f125a03f53ea3eb440ec399dc5`。
