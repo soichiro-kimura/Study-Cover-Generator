@@ -43,7 +43,7 @@
 </section>
 <section class="panel" aria-label="表紙プレビュー"><div class="preview-head"><h2>プレビュー</h2><span class="state" id="status" aria-live="polite"></span></div><div class="stage"><svg id="cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="表紙のプレビュー"></svg></div><p class="hint">選択した判型の表紙を表示します。印刷用紙は印刷画面で別に選べます。表紙はヒラギノ優先、原ノ味ゴシック代替。SVGの表示は利用環境に依存します。</p></section>
 </main>
-<footer>Cover layout v0.5.3 · <a href="https://github.com/soichiro-kimura/Educational-Material-Typesetting-System" target="_blank" rel="noopener">教材組版システム</a> · 入力内容を外部へ送信しません。</footer>
+<footer>Cover layout v0.5.4 · <a href="https://github.com/soichiro-kimura/Educational-Material-Typesetting-System" target="_blank" rel="noopener">教材組版システム</a> · 入力内容を外部へ送信しません。</footer>
 <dialog id="exportDialog" aria-labelledby="exportHeading">
 <h2 id="exportHeading">その他の形式</h2>
 <label for="format">保存形式</label><select id="format"><option value="png">PNG（画像）</option><option value="svg">SVG</option><option value="tex">TeX</option></select>
@@ -59,7 +59,7 @@
 const $=id=>document.getElementById(id);
 const NS='http://www.w3.org/2000/svg', STORAGE='study-cover-generator:v1';
 // BEGIN GENERATED COVER LAYOUTS
-const COVER_LAYOUTS={"version":"0.5.3","profiles":{"B5":{"width":182,"height":257,"left":15,"right":16,"top":16,"bottom":15,"ruleOffset":29,"metaPt":16,"metaLeading":21,"metaGap":3,"metaBaseline":-3.675,"titlePt":23,"titleLeading":28,"titleGap":3.3,"titleBaseline":10.414,"imprintPt":14,"imprintLeading":18,"imprintRight":20,"imprintUp":18.3,"imprintBaseline":16.43},"A5":{"width":148,"height":210,"left":16,"right":14,"top":17,"bottom":16,"ruleOffset":21,"metaPt":14,"metaLeading":18,"metaGap":1.5,"metaBaseline":-2.1,"titlePt":20,"titleLeading":25,"titleGap":2,"titleBaseline":8.1,"imprintPt":14,"imprintLeading":18,"imprintRight":16,"imprintUp":15,"imprintBaseline":13.13}},"common":{"textInset":5,"rulePad":10,"framePt":0.5,"shadowPt":2.25,"shadowShiftPt":1.375,"shadowCutPt":2.25,"rulePt":2.7}};
+const COVER_LAYOUTS={"version":"0.5.4","profiles":{"B5":{"width":182,"height":257,"left":15,"right":16,"top":16,"bottom":15,"ruleOffset":29,"metaPt":16,"metaLeading":21,"metaGap":3,"metaBaseline":-3.675,"titlePt":22,"titleLeading":27,"titleGap":3.3,"titleBaseline":10.104,"imprintPt":14,"imprintLeading":18,"imprintRight":20,"imprintUp":18.3,"imprintBaseline":16.43},"A5":{"width":148,"height":210,"left":16,"right":14,"top":17,"bottom":16,"ruleOffset":21,"metaPt":14,"metaLeading":18,"metaGap":1.5,"metaBaseline":-2.1,"titlePt":20,"titleLeading":25,"titleGap":2,"titleBaseline":8.1,"imprintPt":14,"imprintLeading":18,"imprintRight":16,"imprintUp":15,"imprintBaseline":13.13}},"common":{"textInset":5,"rulePad":10,"framePt":0.5,"shadowPt":2.25,"shadowShiftPt":1.375,"shadowCutPt":2.25,"rulePt":2.7}};
 // END GENERATED COVER LAYOUTS
 const SIZES={...Object.fromEntries(Object.entries(COVER_LAYOUTS.profiles).map(([k,v])=>[k,[v.width,v.height]])),A4:[210,297]};
 const DEFAULT={course:'高1 数Ⅲ',title:'数学基礎講座Ⅲ',publisher:'数学科（非公式）',layout:'B5',size:'B5',color:'#FFFFFF'};
