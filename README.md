@@ -44,3 +44,5 @@ Chromium 144のヘッドレス印刷でJIS B5・JIS B4・A4・A5・A3・Letter�
 Google Search Consoleでは、URLプレフィックス `https://soichiro-kimura.github.io/Study-Cover-Generator/` を所有権確認し、サイトマップを送信してURL検査からインデックス登録をリクエストしてください。所有権確認用HTMLタグまたはファイルはSearch Consoleで発行する必要があります。GitHub Pagesのプロジェクト用サブディレクトリにrobots.txtを置いてもホスト全体のrobots.txtとしては機能しないため、今回は追加していません。
 
 検証：登録後にHTML・サイトマップの内容を取得し、正規URLの一致、タイトル・説明、本文の見出し、元のJavaScriptとの一致を静的に確認。公開サイトへのデプロイ反映・ブラウザ表示・Googleのインデックス登録は未確認です。検索順位や掲載は保証されません。
+
+2026-12-15：利用者の指示により、操作画面下部の使い方・FAQの説明欄および専用CSSを削除しました。検索用タイトル・説明文・canonical・robots指定・OGP・Google所有権確認タグ・サイトマップは維持。HTML差分およびJavaScriptの一致を確認済み。公開サイトへの反映は未確認です。
