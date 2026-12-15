@@ -32,6 +32,7 @@
 <section id="generator" class="panel" aria-label="表紙の設定">
 <h2>表紙の設定</h2>
 <div class="fields">
+<div><label for="layout">表紙レイアウト</label><select id="layout"><option value="B5">B5（JIS）182 × 257 mm</option><option value="A5">A5　148 × 210 mm</option></select></div>
 <div><label for="course">教科・講座情報</label><input type="text" id="course" maxlength="100"></div>
 <div><label for="title">教材タイトル</label><input type="text" id="title" maxlength="100"></div>
 <div><label for="publisher">出版元・制作元</label><input type="text" id="publisher" maxlength="100"><p class="hint">実在の学校・塾の公式教材を装わないでください。</p></div>
@@ -40,9 +41,9 @@
 <div class="actions"><button id="print" class="primary">印刷 / PDF保存</button><button id="otherExport" aria-haspopup="dialog">その他の形式</button><button id="reset">初期設定に戻す</button></div>
 <p id="error" role="alert"></p><p class="hint">用紙サイズはブラウザの印刷画面で選択（倍率100%、余白なし、縦向き、ヘッダー・フッターなし推奨）。表紙は縦横比を保って拡大縮小します。設定は対応ブラウザに自動保存されます。</p>
 </section>
-<section class="panel" aria-label="表紙プレビュー"><div class="preview-head"><h2>プレビュー</h2><span class="state" id="status" aria-live="polite"></span></div><div class="stage"><svg id="cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="表紙のプレビュー"></svg></div><p class="hint">プレビューはB5比率の見本です。印刷サイズは印刷画面で選べます。表紙はヒラギノ優先、原ノ味ゴシック代替。SVGの表示は利用環境に依存します。</p></section>
+<section class="panel" aria-label="表紙プレビュー"><div class="preview-head"><h2>プレビュー</h2><span class="state" id="status" aria-live="polite"></span></div><div class="stage"><svg id="cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="表紙のプレビュー"></svg></div><p class="hint">選択した判型の表紙を表示します。印刷用紙は印刷画面で別に選べます。表紙はヒラギノ優先、原ノ味ゴシック代替。SVGの表示は利用環境に依存します。</p></section>
 </main>
-<footer>Cover layout v0.4 · <a href="https://github.com/soichiro-kimura/Educational-Material-Typesetting-System" target="_blank" rel="noopener">教材組版システム</a> · 入力内容を外部へ送信しません。</footer>
+<footer>Cover layout v0.5 · <a href="https://github.com/soichiro-kimura/Educational-Material-Typesetting-System" target="_blank" rel="noopener">教材組版システム</a> · 入力内容を外部へ送信しません。</footer>
 <dialog id="exportDialog" aria-labelledby="exportHeading">
 <h2 id="exportHeading">その他の形式</h2>
 <label for="format">保存形式</label><select id="format"><option value="png">PNG（画像）</option><option value="svg">SVG</option><option value="tex">TeX</option></select>
@@ -57,36 +58,39 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const NS='http://www.w3.org/2000/svg', STORAGE='study-cover-generator:v1';
-const SIZES={B5:[182,257],A4:[210,297],A5:[148,210]};
-const DEFAULT={course:'高1 数Ⅲ',title:'数学基礎講座Ⅲ',publisher:'数学科（非公式）',size:'B5',color:'#FFFFFF'};
+// BEGIN GENERATED COVER LAYOUTS
+const COVER_LAYOUTS={"version":"0.5","profiles":{"B5":{"width":182,"height":257,"left":15.5,"right":15.5,"top":15,"bottom":16,"ruleOffset":29,"metaPt":16,"metaLeading":21,"metaGap":3,"metaBaseline":-3.675,"titlePt":22,"titleLeading":27,"titleGap":3.3,"titleBaseline":10.104,"imprintPt":14,"imprintLeading":18,"imprintRight":20,"imprintUp":20,"imprintBaseline":18.13},"A5":{"width":148,"height":210,"left":16,"right":14,"top":17,"bottom":16,"ruleOffset":21,"metaPt":14,"metaLeading":18,"metaGap":1.5,"metaBaseline":-2.1,"titlePt":20,"titleLeading":25,"titleGap":2,"titleBaseline":8.1,"imprintPt":14,"imprintLeading":18,"imprintRight":16,"imprintUp":15,"imprintBaseline":13.13}},"common":{"textInset":5,"rulePad":10,"framePt":0.5,"shadowPt":2.25,"shadowShiftPt":1.375,"shadowCutPt":2.25,"rulePt":2.7}};
+// END GENERATED COVER LAYOUTS
+const SIZES={...Object.fromEntries(Object.entries(COVER_LAYOUTS.profiles).map(([k,v])=>[k,[v.width,v.height]])),A4:[210,297]};
+const DEFAULT={course:'高1 数Ⅲ',title:'数学基礎講座Ⅲ',publisher:'数学科（非公式）',layout:'B5',size:'B5',color:'#FFFFFF'};
 const COLORS=['#FFFFFF','#B4D1E3','#B5DCC4','#D8D2E2','#F1D38F','#E7ACB0','#16324F','#245745','#762C39','#222222','#000000'];
 const FONT='StudyCoverGothic,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif';
 let fontReady=false,fontFailed=false;
 const PT=25.4/72.27, validColor=s=>/^#[0-9a-f]{6}$/i.test(s);
 function luminance(hex){const v=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(x=>x<=0.04045?x/12.92:Math.pow((x+0.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2]}
 function inkFor(hex){return luminance(hex)<Math.sqrt(.0525)-.05?'#FFFFFF':'#000000'}
-function readSettings(){try{const x=JSON.parse(localStorage.getItem(STORAGE)||'{}');return {course:typeof x.course==='string'?x.course.slice(0,100):DEFAULT.course,title:typeof x.title==='string'?x.title.slice(0,100):DEFAULT.title,publisher:typeof x.publisher==='string'?x.publisher.slice(0,100):DEFAULT.publisher,size:Object.hasOwn(SIZES,x.size)?x.size:DEFAULT.size,color:validColor(x.color)?x.color.toUpperCase():DEFAULT.color}}catch{return {...DEFAULT}}}
-function apply(s){for(const k of ['course','title','publisher','size'])$(k).value=s[k];$('hex').value=s.color;$('picker').value=s.color}
-function values(){return {course:$('course').value,title:$('title').value,publisher:$('publisher').value,size:$('size').value,color:$('hex').value.trim().toUpperCase()}}
+function readSettings(){try{const x=JSON.parse(localStorage.getItem(STORAGE)||'{}');return {course:typeof x.course==='string'?x.course.slice(0,100):DEFAULT.course,title:typeof x.title==='string'?x.title.slice(0,100):DEFAULT.title,publisher:typeof x.publisher==='string'?x.publisher.slice(0,100):DEFAULT.publisher,layout:Object.hasOwn(COVER_LAYOUTS.profiles,x.layout)?x.layout:DEFAULT.layout,size:Object.hasOwn(SIZES,x.size)?x.size:DEFAULT.size,color:validColor(x.color)?x.color.toUpperCase():DEFAULT.color}}catch{return {...DEFAULT}}}
+function apply(s){for(const k of ['course','title','publisher','layout','size'])$(k).value=s[k];$('hex').value=s.color;$('picker').value=s.color}
+function values(){return {course:$('course').value,title:$('title').value,publisher:$('publisher').value,layout:$('layout').value,size:$('size').value,color:$('hex').value.trim().toUpperCase()}}
 function node(tag,attrs={},content){const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(content!==undefined)el.textContent=content;return el}
 function txt(s,x,y,pt,weight,ink,anchor='start'){return node('text',{x,y,'font-family':FONT,'font-size':pt*PT,'font-weight':weight,fill:ink,'text-anchor':anchor,'xml:space':'preserve'},s)}
 let current=null;
-function drawCover(svg,s,size){const ok=validColor(s.color),[w,h]=SIZES[size],bg=ok?s.color:'#FFFFFF',ink=inkFor(bg),left=15.5,right=w-15.5,bottom=h-16,top=15,ruleY=44,shift=1.375*PT,cut=2.25*PT;
+function drawCover(svg,s,size){const ok=validColor(s.color),[w,h]=SIZES[size],bg=ok?s.color:'#FFFFFF',ink=inkFor(bg),p=COVER_LAYOUTS.profiles[s.layout],c=COVER_LAYOUTS.common,left=p.left,right=w-p.right,bottom=h-p.bottom,top=p.top,ruleY=top+p.ruleOffset,shift=c.shadowShiftPt*PT,cut=c.shadowCutPt*PT;
  svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('width',w+'mm');svg.setAttribute('height',h+'mm');svg.replaceChildren();
  if(bg!=='#FFFFFF')svg.append(node('rect',{width:w,height:h,fill:bg}));else svg.append(node('rect',{width:w,height:h,fill:'white'}));
- svg.append(node('path',{d:'M '+(right+shift)+' '+(top+cut)+' V '+(bottom+shift)+' H '+(left+cut),stroke:ink,'stroke-width':2.25*PT,fill:'none','stroke-linecap':'butt','stroke-linejoin':'miter'}));
- svg.append(node('rect',{x:left,y:top,width:right-left,height:bottom-top,stroke:ink,'stroke-width':.5*PT,fill:'none'}));
- const line=node('line',{x1:left,y1:ruleY,x2:left,y2:ruleY,stroke:ink,'stroke-width':2.7*PT,'stroke-linecap':'butt'});svg.append(line);
- const meta=txt(s.course,20.5,40.325,16,400,ink),title=txt(s.title,20.5,54.104,22,500,ink),imprint=txt(s.publisher,w-35.5,h-34.13,14,400,ink,'end');svg.append(meta,title,imprint);
- const widths=[meta,title,imprint].map(el=>el.getComputedTextLength());line.setAttribute('x2',Math.min(right,left+Math.max(widths[0],widths[1])+10));
- const over=widths[0]>w-36||widths[1]>w-36||widths[2]>w-51;const invalid=!ok?'背景色は #RRGGBB 形式で指定してください。':!s.title.trim()?'教材タイトルを入力してください。':'';
+ svg.append(node('path',{d:'M '+(right+shift)+' '+(top+cut)+' V '+(bottom+shift)+' H '+(left+cut),stroke:ink,'stroke-width':c.shadowPt*PT,fill:'none','stroke-linecap':'butt','stroke-linejoin':'miter'}));
+ svg.append(node('rect',{x:left,y:top,width:right-left,height:bottom-top,stroke:ink,'stroke-width':c.framePt*PT,fill:'none'}));
+ const line=node('line',{x1:left,y1:ruleY,x2:left,y2:ruleY,stroke:ink,'stroke-width':c.rulePt*PT,'stroke-linecap':'butt'});svg.append(line);
+ const meta=txt(s.course,left+c.textInset,ruleY+p.metaBaseline,p.metaPt,400,ink),title=txt(s.title,left+c.textInset,ruleY+p.titleBaseline,p.titlePt,500,ink),imprint=txt(s.publisher,right-p.imprintRight,bottom-p.imprintBaseline,p.imprintPt,400,ink,'end');svg.append(meta,title,imprint);
+ const widths=[meta,title,imprint].map(el=>el.getComputedTextLength());line.setAttribute('x2',Math.min(right,left+Math.max(widths[0],widths[1])+c.rulePad));
+ const over=widths[0]>right-left-c.textInset||widths[1]>right-left-c.textInset||widths[2]>right-left-p.imprintRight;const invalid=!ok?'背景色は #RRGGBB 形式で指定してください。':!s.title.trim()?'教材タイトルを入力してください。':'';
  const error=invalid||(over?'文字が枠内に収まりません。文章を短くしてください。':'');
  return {s:{...s,size},w,h,svg,error,invalid,bg,ink};}
 function render(){const s=values(),ok=validColor(s.color);
  $('hex').setAttribute('aria-invalid',String(!ok));if(ok)$('picker').value=s.color;
- current=drawCover($('cover'),s,'B5');
+ current=drawCover($('cover'),s,s.layout);
  $('error').textContent=current.error;$('print').disabled=!fontReady||!!current.error;$('otherExport').disabled=!fontReady||!!current.invalid;
- $('status').textContent=(!fontReady?'フォント読込中 · ':fontFailed?'代替フォント · ':'')+'用紙サイズ自動 · '+(current.ink==='#FFFFFF'?'白文字・白枠':'黒文字・黒枠');
+ $('status').textContent=(!fontReady?'フォント読込中 · ':fontFailed?'代替フォント · ':'') +s.layout+'レイアウト · '+(current.ink==='#FFFFFF'?'白文字・白枠':'黒文字・黒枠');
  for(const b of $('presets').children)b.setAttribute('aria-pressed',String(b.dataset.color===s.color));
  if(ok){try{localStorage.setItem(STORAGE,JSON.stringify(s))}catch{}}
  return current}
@@ -96,9 +100,10 @@ function download(name,content,type){const url=URL.createObjectURL(new Blob([con
 function filename(){return (current.s.title.trim().replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').slice(0,80)||'cover')}
 const TEX_ESC={'\\':'\\textbackslash{}','{':'\\{','}':'\\}','%':'\\%','$':'\\$','&':'\\&','#':'\\#','_':'\\_','~':'\\textasciitilde{}','^':'\\textasciicircum{}'};
 function escapeTeX(s){return Array.from(s.replace(/[\r\n]/g,' '),c=>TEX_ESC[c]||c).join('')}
-function tex(cover=current){const {s,w,h}=cover;return ['% LuaLaTeX twice; run at the root of Educational-Material-Typesetting-System.','\\documentclass[paper=b5j,fontsize=8pt,twoside]{jlreq}','\\usepackage{core/material}','\\usepackage{core/cover}',...(s.size==='B5'?[]:['\\geometry{paperwidth='+w+'mm,paperheight='+h+'mm}']),'\\definecolor{StudyCoverColor}{HTML}{'+s.color.slice(1)+'}','\\begin{document}','\\StudyCover{StudyCoverColor}{'+escapeTeX(s.course)+'}{'+escapeTeX(s.title)+'}{'+escapeTeX(s.publisher)+'}','\\end{document}',''].join('\n')}
+function tex(cover=current){const {s,w,h}=cover;return ['% LuaLaTeX twice; run at the root of Educational-Material-Typesetting-System.','\\documentclass[paper=b5j,fontsize=8pt,twoside]{jlreq}','\\usepackage{core/material}','\\usepackage{core/cover}',...(s.size==='B5'?[]:['\\geometry{paperwidth='+w+'mm,paperheight='+h+'mm}']),'\\definecolor{StudyCoverColor}{HTML}{'+s.color.slice(1)+'}','\\begin{document}','\\StudyCover['+s.layout+']{StudyCoverColor}{'+escapeTeX(s.course)+'}{'+escapeTeX(s.title)+'}{'+escapeTeX(s.publisher)+'}','\\end{document}',''].join('\n')}
 for(const c of COLORS){const b=document.createElement('button');b.type='button';b.className='swatch';b.style.background=c;b.dataset.color=c;b.title=c;b.setAttribute('aria-label',c);b.addEventListener('click',()=>{$('hex').value=c;render()});$('presets').append(b)}
 for(const id of ['course','title','publisher','hex'])$(id).addEventListener('input',render);
+$('layout').addEventListener('change',()=>{$('size').value=$('layout').value;render();if($('exportDialog').open)checkExport()});
 $('picker').addEventListener('input',()=>{$('hex').value=$('picker').value.toUpperCase();render()});
 $('reset').addEventListener('click',()=>{apply(DEFAULT);render()});
 let exportBusy=false;
@@ -107,7 +112,7 @@ function pngPixels(mm){return Math.round(mm*PNG_DPI/25.4)}
 function exportCover(){const svg=node('svg',{xmlns:NS});svg.style.cssText='position:absolute;left:-10000px;top:0;visibility:hidden';document.body.append(svg);
  try{const cover=drawCover(svg,values(),$('size').value);svg.removeAttribute('style');return cover}finally{svg.remove()}}
 function checkExport(){const cover=exportCover(),kind=$('format').value;
- $('exportInfo').textContent=kind==='png'?pngPixels(cover.w)+' × '+pngPixels(cover.h)+' px（300 dpi）':'ブラウザ印刷の用紙サイズには影響しません。';
+ $('exportInfo').textContent=(kind==='png'?pngPixels(cover.w)+' × '+pngPixels(cover.h)+' px（300 dpi） · ':'')+cover.s.layout+'レイアウトの寸法を使用します。'+(cover.s.layout!==cover.s.size?' 選択した出力用紙に固定寸法で配置します。':'');
  $('exportError').textContent=cover.error;$('exportConfirm').disabled=exportBusy||!!cover.error;return cover}
 function openExport(){if(!fontReady||render().invalid)return;$('exportDialog').showModal();checkExport()}
 $('otherExport').addEventListener('click',openExport);
