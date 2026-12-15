@@ -65,3 +65,7 @@ Google Search Consoleでは、URLプレフィックス `https://soichiro-kimura.
 表紙設定にB5／A5レイアウトを追加。A5の専用寸法を採用し、B5設定・色反転・フォント選択・印刷用紙自動対応・PNG/SVG/TeX保存を維持。判型の選択をブラウザに保存する。旧設定はB5レイアウトを初期値とする。印刷では選択した判型を印刷領域に合わせて拡縮し、PNG/SVGでは選択したレイアウトの固定寸法を保存用紙に配置、TeXには明示的なレイアウト指定を付与する。
 
 正式な寸法の管理元は [教材組版システムの cover/layouts.json](https://github.com/soichiro-kimura/Educational-Material-Typesetting-System/blob/main/cover/layouts.json)。`index.html` の生成ブロックは `cover/sync_layouts.py` で同期し、実行時の外部設定ファイル読み込みを必要としない。その他の設定・フォント・Google所有権確認タグ・サイトマップは変更していない。実印刷、Safari/iPhone実機、公開反映は未検証。実行検証結果は別途記録する。
+
+### v0.5 検証記録
+
+旧版・新版HTMLのGit blob SHAがローカル試験用ソースと一致することを確認。Node構文検査と、Chromiumヘッドレスで B5/B4 の印刷PDFを旧版・新版で比較し、2種類とも144 dpiの画像が完全一致。A5の明色・暗色PDFは各1ページ、ページ寸法の公称値との差0.25 mm以内、外枠座標・罫線位置・白黒自動反転を確認し個別目視。A5 PNG は1748×2480 px、約300 dpi、背景色を確認。A5 SVGのXML・寸法、A4保存時のA5レイアウト保持、A5 TeXの特殊文字処理と原ノ味での2回コンパイル、判型選択に連動する保存サイズ、長文・不正色の入力制限、初期化、390 px幅で横はみ出しなし、JavaScriptエラーなしを確認。寸法同期スクリプトも一致。試験環境のURLナビゲーション制限によりHTML直接読込、localStorageは模擬実装、Webフォントは環境内の原ノ味OTFをデータURLで代入。実ブラウザでの永続化・CDN実通信・Safari/iPhone実機・ヒラギノ・公開反映・実印刷・全出力サイズの回帰試験は未検証。WebフォントとTeXの字間・表示の完全一致は保証しない。
