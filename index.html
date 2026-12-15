@@ -20,6 +20,10 @@
 <style>
 :root{color-scheme:light;--bg:#f3f5f8;--paper:#fff;--ink:#20242b;--muted:#626b78;--line:#dce1e8;--accent:#28578b;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6}header{max-width:1120px;margin:auto;padding:28px 24px 18px}h1{font-size:23px;letter-spacing:-.03em;margin:0}h2{font-size:15px;margin:0 0 12px}.sub,.hint{font-size:12px;color:var(--muted);margin:4px 0}.workspace{max-width:1120px;margin:auto;padding:0 24px 32px;display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:20px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.fields{display:grid;gap:14px}label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}input,select,button{font:inherit}input[type=text],select{width:100%;padding:9px 11px;border:1px solid #cbd3de;border-radius:8px;background:white;color:var(--ink);font-size:16px}input:focus,select:focus,button:focus-visible{outline:2px solid #377cc1;outline-offset:2px}input[aria-invalid=true]{border-color:#a22}.colorline{display:flex;gap:8px;align-items:center}input[type=color]{width:48px;height:41px;flex:none;border:1px solid #cbd3de;border-radius:8px;background:#fff;padding:3px;cursor:pointer}.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.swatch{width:30px;height:30px;padding:0;border-radius:50%;border:1px solid #999;cursor:pointer}.swatch[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}button{border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:10px;cursor:pointer;font-size:13px;font-weight:600}button:hover{filter:brightness(.96)}button:disabled{opacity:.45;cursor:not-allowed}.primary{grid-column:1/-1;background:var(--accent);color:white;border-color:var(--accent)}.preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}.preview-head h2{margin:0}.state{font-size:12px;color:var(--muted)}.stage{background:#e8edf2;border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;justify-content:center;overflow:hidden}#cover{display:block;width:100%;max-width:490px;height:auto;box-shadow:0 4px 15px #162b4420}#error{color:#a32828;font-size:12px;margin:8px 0 0;min-height:19px}#printPage{display:none}dialog{width:min(400px,calc(100% - 32px));border:1px solid var(--line);border-radius:16px;padding:20px;color:var(--ink);background:var(--paper)}dialog::backdrop{background:#17243680}.dialogActions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.dialogActions button:last-child{background:var(--accent);border-color:var(--accent);color:white}#exportError{font-size:12px;color:#a32828;min-height:19px;margin:8px 0 0}footer{max-width:1120px;margin:auto;padding:0 24px 20px;color:var(--muted);font-size:11px}a{color:var(--accent)}@media(max-width:700px){header{padding:18px 14px 12px}.workspace{grid-template-columns:1fr;padding:0 12px 24px;gap:12px}.panel{padding:15px}.stage{padding:12px}.preview-head{margin-bottom:8px}footer{padding:0 14px 18px}}@media print{html,body{margin:0!important;padding:0!important;background:white!important}body>*:not(#printPage){display:none!important}#printPage{display:block!important;position:absolute;left:0;top:0;width:100vw;height:100vh;line-height:0;overflow:hidden;print-color-adjust:exact;-webkit-print-color-adjust:exact}#printPage>svg{display:block;width:100%;height:100%;max-width:none;box-shadow:none}}
 </style>
+<style id="coverFontRules">
+@font-face{font-family:StudyCoverGothic;font-style:normal;font-weight:400;font-display:swap;src:local("HiraginoSans-W3"),local("Hiragino Sans W3"),local("HiraKakuProN-W3"),local("Hiragino Kaku Gothic ProN W3"),local("HiraKakuPro-W3"),local("HaranoAjiGothic-Regular"),local("Harano Aji Gothic Regular"),url("https://cdn.jsdelivr.net/gh/trueroad/HaranoAjiFonts@f0f692c1e39593751a4796082fa5232185d91ecd/HaranoAjiGothic-Regular.otf") format("opentype"),url("https://raw.githubusercontent.com/trueroad/HaranoAjiFonts/f0f692c1e39593751a4796082fa5232185d91ecd/HaranoAjiGothic-Regular.otf") format("opentype")}
+@font-face{font-family:StudyCoverGothic;font-style:normal;font-weight:500;font-display:swap;src:local("HiraginoSans-W5"),local("Hiragino Sans W5"),local("HiraginoSans-W6"),local("Hiragino Sans W6"),local("HiraKakuProN-W6"),local("Hiragino Kaku Gothic ProN W6"),local("HiraKakuPro-W6"),local("HaranoAjiGothic-Medium"),local("Harano Aji Gothic Medium"),url("https://cdn.jsdelivr.net/gh/trueroad/HaranoAjiFonts@f0f692c1e39593751a4796082fa5232185d91ecd/HaranoAjiGothic-Medium.otf") format("opentype"),url("https://raw.githubusercontent.com/trueroad/HaranoAjiFonts/f0f692c1e39593751a4796082fa5232185d91ecd/HaranoAjiGothic-Medium.otf") format("opentype")}
+</style>
 <style>@page{size:auto;margin:0}</style>
 </head>
 <body>
@@ -36,7 +40,7 @@
 <div class="actions"><button id="print" class="primary">印刷 / PDF保存</button><button id="otherExport" aria-haspopup="dialog">その他の形式</button><button id="reset">初期設定に戻す</button></div>
 <p id="error" role="alert"></p><p class="hint">用紙サイズはブラウザの印刷画面で選択（倍率100%、余白なし、縦向き、ヘッダー・フッターなし推奨）。表紙は縦横比を保って拡大縮小します。設定は対応ブラウザに自動保存されます。</p>
 </section>
-<section class="panel" aria-label="表紙プレビュー"><div class="preview-head"><h2>プレビュー</h2><span class="state" id="status" aria-live="polite"></span></div><div class="stage"><svg id="cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="表紙のプレビュー"></svg></div><p class="hint">プレビューはB5比率の見本です。印刷サイズは印刷画面で選べます。画面・SVG・印刷の書体は端末依存。正確なTeX組版には既存の組版システムを使用してください。</p></section>
+<section class="panel" aria-label="表紙プレビュー"><div class="preview-head"><h2>プレビュー</h2><span class="state" id="status" aria-live="polite"></span></div><div class="stage"><svg id="cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="表紙のプレビュー"></svg></div><p class="hint">プレビューはB5比率の見本です。印刷サイズは印刷画面で選べます。表紙はヒラギノ優先、原ノ味ゴシック代替。SVGの表示は利用環境に依存します。</p></section>
 </main>
 <footer>Cover layout v0.4 · <a href="https://github.com/soichiro-kimura/Educational-Material-Typesetting-System" target="_blank" rel="noopener">教材組版システム</a> · 入力内容を外部へ送信しません。</footer>
 <dialog id="exportDialog" aria-labelledby="exportHeading">
@@ -56,7 +60,8 @@ const NS='http://www.w3.org/2000/svg', STORAGE='study-cover-generator:v1';
 const SIZES={B5:[182,257],A4:[210,297],A5:[148,210]};
 const DEFAULT={course:'高1 数Ⅲ',title:'数学基礎講座Ⅲ',publisher:'数学科（非公式）',size:'B5',color:'#FFFFFF'};
 const COLORS=['#FFFFFF','#B4D1E3','#B5DCC4','#D8D2E2','#F1D38F','#E7ACB0','#16324F','#245745','#762C39','#222222','#000000'];
-const FONT='"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif';
+const FONT='StudyCoverGothic,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif';
+let fontReady=false,fontFailed=false;
 const PT=25.4/72.27, validColor=s=>/^#[0-9a-f]{6}$/i.test(s);
 function luminance(hex){const v=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(x=>x<=0.04045?x/12.92:Math.pow((x+0.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2]}
 function inkFor(hex){return luminance(hex)<Math.sqrt(.0525)-.05?'#FFFFFF':'#000000'}
@@ -80,12 +85,13 @@ function drawCover(svg,s,size){const ok=validColor(s.color),[w,h]=SIZES[size],bg
 function render(){const s=values(),ok=validColor(s.color);
  $('hex').setAttribute('aria-invalid',String(!ok));if(ok)$('picker').value=s.color;
  current=drawCover($('cover'),s,'B5');
- $('error').textContent=current.error;$('print').disabled=!!current.error;$('otherExport').disabled=!!current.invalid;
- $('status').textContent='用紙サイズ自動 · '+(current.ink==='#FFFFFF'?'白文字・白枠':'黒文字・黒枠');
+ $('error').textContent=current.error;$('print').disabled=!fontReady||!!current.error;$('otherExport').disabled=!fontReady||!!current.invalid;
+ $('status').textContent=(!fontReady?'フォント読込中 · ':fontFailed?'代替フォント · ':'')+'用紙サイズ自動 · '+(current.ink==='#FFFFFF'?'白文字・白枠':'黒文字・黒枠');
  for(const b of $('presets').children)b.setAttribute('aria-pressed',String(b.dataset.color===s.color));
  if(ok){try{localStorage.setItem(STORAGE,JSON.stringify(s))}catch{}}
  return current}
 function cloneSVG(cover=current){const c=cover.svg.cloneNode(true);c.removeAttribute('id');c.removeAttribute('role');c.removeAttribute('aria-label');return c}
+function standaloneSVG(cover){const c=cloneSVG(cover);const css=node('style',{},$('coverFontRules').textContent);c.insertBefore(css,c.firstChild);return c}
 function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 function filename(){return (current.s.title.trim().replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').slice(0,80)||'cover')}
 const TEX_ESC={'\\':'\\textbackslash{}','{':'\\{','}':'\\}','%':'\\%','$':'\\$','&':'\\&','#':'\\#','_':'\\_','~':'\\textasciitilde{}','^':'\\textasciicircum{}'};
@@ -103,7 +109,7 @@ function exportCover(){const svg=node('svg',{xmlns:NS});svg.style.cssText='posit
 function checkExport(){const cover=exportCover(),kind=$('format').value;
  $('exportInfo').textContent=kind==='png'?pngPixels(cover.w)+' × '+pngPixels(cover.h)+' px（300 dpi）':'ブラウザ印刷の用紙サイズには影響しません。';
  $('exportError').textContent=cover.error;$('exportConfirm').disabled=exportBusy||!!cover.error;return cover}
-function openExport(){if(render().invalid)return;$('exportDialog').showModal();checkExport()}
+function openExport(){if(!fontReady||render().invalid)return;$('exportDialog').showModal();checkExport()}
 $('otherExport').addEventListener('click',openExport);
 $('format').addEventListener('change',checkExport);
 $('size').addEventListener('change',()=>{render();checkExport()});$('exportCancel').addEventListener('click',()=>$('exportDialog').close());
@@ -118,16 +124,20 @@ async function pngResolution(blob){const bytes=new Uint8Array(await blob.arrayBu
   if(type!=='pHYs')parts.push(bytes.subarray(offset,end));if(type==='IHDR'){parts.push(chunk);inserted=true}offset=end}
  if(!inserted||offset!==bytes.length)throw Error('Invalid PNG');return new Blob(parts,{type:'image/png'})}
 async function png(cover){const svg=cloneSVG(cover),w=pngPixels(cover.w),h=pngPixels(cover.h);
+ // Draw shapes through SVG; draw text in the document canvas so loaded Web fonts are available.
+ svg.querySelectorAll('text').forEach(el=>el.remove());
  svg.setAttribute('width',w);svg.setAttribute('height',h);svg.setAttribute('preserveAspectRatio','none');
  const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'}));
  try{const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('Image load failed'));img.src=url});
   const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw Error('Canvas unavailable');ctx.fillStyle=cover.bg;ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
+  ctx.save();ctx.scale(w/cover.w,h/cover.h);ctx.textBaseline='alphabetic';if('fontKerning' in ctx)ctx.fontKerning='auto';
+  for(const el of cover.svg.querySelectorAll('text')){ctx.font=el.getAttribute('font-weight')+' '+el.getAttribute('font-size')+'px '+FONT;ctx.fillStyle=el.getAttribute('fill');ctx.textAlign=el.getAttribute('text-anchor')==='end'?'right':'left';ctx.fillText(el.textContent,Number(el.getAttribute('x')),Number(el.getAttribute('y')))}ctx.restore();
   const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('PNG encoding failed')),'image/png'));
   return await pngResolution(blob);
  }finally{URL.revokeObjectURL(url)}}
 $('exportConfirm').addEventListener('click',async()=>{if(exportBusy)return;const cover=checkExport();if(cover.error)return;
  const kind=$('format').value,name=filename();exportBusy=true;for(const id of ['format','size','exportCancel','exportConfirm'])$(id).disabled=true;
- try{if(kind==='png')download(name+'.png',await png(cover),'image/png');else if(kind==='svg')download(name+'.svg',new XMLSerializer().serializeToString(cloneSVG(cover)),'image/svg+xml;charset=utf-8');else if(kind==='tex')download(name+'.tex',tex(cover),'text/plain;charset=utf-8');else throw Error('Unknown format');$('exportDialog').close()}
+ try{if(kind==='png')download(name+'.png',await png(cover),'image/png');else if(kind==='svg')download(name+'.svg',new XMLSerializer().serializeToString(standaloneSVG(cover)),'image/svg+xml;charset=utf-8');else if(kind==='tex')download(name+'.tex',tex(cover),'text/plain;charset=utf-8');else throw Error('Unknown format');$('exportDialog').close()}
  catch(e){$('exportError').textContent='保存できませんでした。もう一度お試しください。';console.error(e)}
  finally{exportBusy=false;for(const id of ['format','size','exportCancel','exportConfirm'])$(id).disabled=false}});
 function preparePrint(){if(render().error){$('printPage').replaceChildren();return false}
@@ -138,7 +148,11 @@ function preparePrint(){if(render().error){$('printPage').replaceChildren();retu
  inner.setAttribute('width','100%');inner.setAttribute('height','100%');inner.setAttribute('preserveAspectRatio','xMidYMid meet');outer.append(inner);
  $('printPage').replaceChildren(outer);return true}
 $('print').addEventListener('click',()=>{if(preparePrint())window.print()});window.addEventListener('beforeprint',preparePrint);
-apply(readSettings());render();if(document.fonts)document.fonts.ready.then(render);
+apply(readSettings());render();
+(async()=>{try{if(!document.fonts||!document.fonts.load){fontFailed=true;return}
+ const results=await Promise.allSettled([400,500].map(weight=>document.fonts.load(weight+' 24px StudyCoverGothic','高1 数Ⅲ 数学基礎講座')));
+ fontFailed=results.some(result=>result.status!=='fulfilled'||!result.value.length||result.value.some(face=>face.status!=='loaded'));
+ }catch{fontFailed=true}finally{fontReady=true;render();if($('exportDialog').open)checkExport()}})();
 </script>
 </body>
 </html>
